@@ -1,0 +1,34 @@
+# Raw and processed datasets (never commit data files)
+data/raw/
+data/processed/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables and secrets
+.env
+
+# Local logs, temporary files, and databases outside data/
+*.log
+*.tmp
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite.lock
+
+# OS files
+.DS_Store
+Thumbs.db

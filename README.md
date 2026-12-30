@@ -14,7 +14,7 @@ Bike-share riders and planners need to know whether bicycles and docks will be a
 - **Manual GBFS collector:** A command-line tool that fetches one station snapshot, validates the feeds, saves raw JSON responses, and writes a transactional snapshot to SQLite. It includes retry handling, a per-database lock, snapshot verification, and a read-only database audit script.
 - **Historical trip analysis:** A pandas-based script that reads the November 2026 trip ZIP and writes reconciliation-checked summary tables to `data/processed/`.
 - **Interactive visualizations:** Seven self-contained Plotly HTML charts covering daily volume, hourly departures and arrivals, weekday-by-hour demand, weekday versus weekend demand, top arrival and departure stations, and a geographic station demand map.
-- **Automated tests:** 85 tests using local fixtures, mocks, and temporary directories. They do not require live network access or production data.
+- **Automated tests:** 85 tests using local fixtures, mocks, and temporary directories. They do not require live network access or production data. Five visualization tests skip when local Phase 1 processed tables and metadata are absent.
 - **Documentation and reports:** Nine Markdown checkpoint reports and seven HTML figures in `reports/`.
 
 ## Current Implementation Status
@@ -26,10 +26,10 @@ Bike-share riders and planners need to know whether bicycles and docks will be a
 | SQLite storage and read-only audit | Implemented. Schema version 1 stores snapshots, station observations, and raw-response metadata. |
 | Historical trip analysis (November 2026) | Implemented for the downloaded month: 469,832 trips and 12 processed summary tables. |
 | HTML visualizations | Implemented. Seven charts are in `reports/figures/`. |
-| Automated tests | 85 tests pass in the existing Windows environment. |
+| Automated tests | Current Git clone validation (WSL Ubuntu, Python 3.14.11): 85 tests ran, 5 skipped, 0 failures. The five skipped visualization tests require local Phase 1 processed tables and metadata, which are excluded from Git. |
 | Historical forecasting | **Not implemented.** No features, labels, model training, or forecast output exist yet. |
 | Continuous cloud collection | **Not deployed.** No scheduler, cloud service, or automatic five-minute loop is active. The collector currently supports manual execution. |
-| Docker / container validation | **Not validated in an actual container.** `Dockerfile` and `.dockerignore` exist for deployment preparation, but the image has not been built or run in a real container. |
+| Docker / container validation | **Validated locally in a Linux container.** The image builds, and the lock, successful collector, and controlled HTTP 503 failure probes passed in the current Git clone. Bind-mounted persistence passed in an earlier validation and was not rerun during this verification. Cloud deployment is not done. |
 
 ## Technology Stack
 
@@ -39,13 +39,13 @@ Bike-share riders and planners need to know whether bicycles and docks will be a
 - **pandas 3.1.2** for historical trip analysis and visualization data preparation
 - **SQLite** through Python's standard-library `sqlite3` module
 - **Python standard library** for GBFS requests (`urllib`), locking, tests (`unittest`), and file handling
-- **Docker** configuration prepared but not validated in a container
+- **Docker** image built and validated locally in a Linux container; not deployed
 - No forecasting or machine-learning framework is included yet
 
 ## Project Structure
 
 ```text
-bay-wheels-forecast/
+bay-wheels-forecast-git/
 ├── app/
 │   ├── __init__.py
 │   ├── chart.py                  # Plotly map and station display helpers
@@ -71,10 +71,20 @@ bay-wheels-forecast/
 │   ├── inspect_gbfs_quality.py
 │   ├── inspect_trip_data.py
 │   └── visualize_trip_data.py
-├── tests/
+├── tests/                        # Mounted read-only into container; not in image
+│   ├── docker_gbfs_mock/
+│   │   └── sitecustomize.py      # Test-only GBFS HTTP mock
 │   ├── fixtures/                 # Mock GBFS discovery, information, and status JSON
 │   ├── collector_process_worker.py
-│   └── test_*.py
+│   ├── container_collect_probe.py
+│   ├── container_failure_probe.py
+│   ├── container_lock_probe.py
+│   ├── test_analyze_trip_data.py
+│   ├── test_chart.py
+│   ├── test_collect_station_snapshot.py
+│   ├── test_collector_reliability.py
+│   ├── test_gbfs_client.py
+│   └── test_visualize_trip_data.py
 ├── .dockerignore
 ├── .gitignore
 ├── Dockerfile
@@ -200,6 +210,10 @@ The script validates the input tables and geographic mapping before writing figu
 
 The suite currently contains 85 tests. The tests use mocked feeds, local fixtures, and temporary directories. They do not need live network access or the local production database.
 
+In the current Git clone validation on WSL Ubuntu (Python 3.14.11), the suite ran 85 tests with 5 skipped and 0 failures. The five skipped visualization tests require local Phase 1 processed tables and saved station metadata.
+
+The container validation probes are retained as standalone regression checks: `tests/container_lock_probe.py`, `tests/container_collect_probe.py`, and `tests/container_failure_probe.py`. They are not included in the Docker image. They are mounted read-only into a Linux container at `/app/tests`, together with the fixtures and mock module, and use only temporary storage.
+
 ## Data Sources and Attribution
 
 - **Live Bay Wheels GBFS 2.3:** Discovery feed at `https://gbfs.lyft.com/gbfs/2.3/bay/gbfs.json`. The station_information and station_status URLs are resolved from the English block of the discovery feed at runtime.
@@ -289,7 +303,7 @@ The automated tests do not need the downloaded archive, the production database,
 
 - **No historical forecast is available.** Feature engineering, label design, model training, backtesting, and forecast delivery have not started.
 - **No continuous collection is deployed.** The collector is manual and has no built-in schedule, cloud deployment, or monitoring. Cloud preparation is documented only; no cloud resources were created.
-- **Docker is not validated.** The `Dockerfile` was prepared for the collector, but no real image build or Linux container test has been completed. The Linux `fcntl` lock path has not been tested in an actual Linux container.
+- **Docker is validated locally, not deployed.** The image builds, and the lock, successful collector, and controlled HTTP 503 failure probes pass in the current Git clone with mocked feeds and temporary storage. These checks cover CLI execution, Linux file locking, `SIGKILL` recovery, failure handling, SQLite integrity, and the database audit. Bind-mounted persistence across container replacement passed in an earlier validation and was not rerun during the Git clone verification. No cloud deployment, scheduler, or hosting volume has been tested.
 - **Historical scope is one month.** The current reports analyze November 2026 only, with 469,832 trips. They are not a general forecasting dataset.
 - **Missing station tags:** Some historical trips have no origin or destination station ID. Station-level tables include tagged legs only; exact ID matching is used and no coordinates are guessed.
 - **Timestamps:** Historical timestamps are kept as naive local times, not converted to UTC. The reports document the related duration anomalies and DST handling.
@@ -302,7 +316,7 @@ The automated tests do not need the downloaded archive, the production database,
 
 - Build historical features and labels for station availability.
 - Develop and backtest a forecasting model, then document its accuracy limits.
-- Validate the collector in a real Linux container and test persistence and locking across container restarts.
+- Deploy the validated collector with a persistent volume and verify persistence, locking, backup, and restore in the hosting environment.
 - Add a scheduling and retention plan after deployment requirements are approved.
 - Add backups, monitoring, and operational checks if continuous collection is enabled.
 - Expand historical coverage beyond the current November 2026 dataset.

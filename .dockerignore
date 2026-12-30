@@ -1,0 +1,34 @@
+# Version-control metadata
+.git
+.gitignore
+
+# Local data, databases, and lock files
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.lock
+
+# Local environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Tests, reports, and local notes are not needed in the runtime image
+tests/
+reports/
+README.md
+
+# Secrets, logs, and temporary files
+.env
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
