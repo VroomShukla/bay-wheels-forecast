@@ -1,0 +1,125 @@
+{
+  "data": {
+    "stations": [
+      {
+        "station_id": "00123",
+        "name": "Active Fresh Station",
+        "short_name": "SF-001",
+        "lat": 37.77,
+        "lon": -122.42,
+        "capacity": 20,
+        "region_id": "3",
+        "is_charging": 0
+      },
+      {
+        "station_id": "1234567890123456789",
+        "name": "Active Empty Station",
+        "short_name": "SF-002",
+        "lat": 37.78,
+        "lon": -122.41,
+        "capacity": 12,
+        "region_id": "3",
+        "is_charging": 0
+      },
+      {
+        "station_id": "SF-STALE-VIRTUAL",
+        "name": "VIRTUAL STATION: Stale Example",
+        "lat": 37.76,
+        "lon": -122.43,
+        "capacity": 5,
+        "address": "1 Stale Way, San Francisco, CA"
+      },
+      {
+        "station_id": "SF-UNAVAILABLE",
+        "name": "Unavailable Station",
+        "short_name": "SF-003",
+        "lat": 37.75,
+        "lon": -122.44,
+        "capacity": 19,
+        "region_id": "3",
+        "is_charging": 0
+      },
+      {
+        "station_id": "SF-MISSING-DOCKS",
+        "name": "Missing Docks Station",
+        "short_name": "SF-004",
+        "lat": 37.74,
+        "lon": -122.45,
+        "capacity": 10,
+        "region_id": "3",
+        "is_charging": 0
+      },
+      {
+        "station_id": "SF-INVALID-FLAG",
+        "name": "Invalid Flag Station",
+        "short_name": "SF-005",
+        "lat": 37.73,
+        "lon": -122.46,
+        "capacity": 14,
+        "region_id": "3",
+        "is_charging": 0
+      },
+      {
+        "station_id": "SF-NO-COORDS",
+        "name": "Missing Longitude Station",
+        "short_name": "SF-006",
+        "lat": 37.72,
+        "capacity": 16,
+        "region_id": "3",
+        "is_charging": 0
+      },
+      {
+        "station_id": "SF-INFO-ONLY",
+        "name": "Information Only Station",
+        "short_name": "SF-007",
+        "lat": 37.71,
+        "lon": -122.4,
+        "capacity": 8,
+        "region_id": "3",
+        "is_charging": 0
+      },
+      {
+        "station_id": "SF-CAP-MISMATCH",
+        "name": "Capacity Mismatch Station",
+        "short_name": "SF-008",
+        "lat": 37.7,
+        "lon": -122.39,
+        "capacity": 19,
+        "region_id": "3",
+        "is_charging": 0
+      },
+      {
+        "station_id": "SF-STALE-UNAVAILABLE",
+        "name": "Stale Unavailable Station",
+        "short_name": "SF-009",
+        "lat": 37.69,
+        "lon": -122.38,
+        "capacity": 18,
+        "region_id": "3",
+        "is_charging": 0
+      },
+      {
+        "station_id": "SF-NO-REPORT-TIME",
+        "name": "Missing Report Time Station",
+        "short_name": "SF-010",
+        "lat": 37.68,
+        "lon": -122.37,
+        "capacity": 11,
+        "region_id": "3",
+        "is_charging": 0
+      },
+      {
+        "station_id": "SF-NO-CAPACITY",
+        "name": "Missing Capacity Station",
+        "short_name": "SF-011",
+        "lat": 37.67,
+        "lon": -122.36,
+        "region_id": "3",
+        "is_charging": 0
+      }
+    ]
+  },
+  "last_updated": 1799999980,
+  "ttl": 60,
+  "version": "2.3"
+}

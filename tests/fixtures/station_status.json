@@ -1,0 +1,115 @@
+{
+  "data": {
+    "stations": [
+      {
+        "station_id": "00123",
+        "is_installed": 1,
+        "is_renting": 1,
+        "is_returning": 1,
+        "last_reported": 1799999900,
+        "num_bikes_available": 9,
+        "num_docks_available": 11
+      },
+      {
+        "station_id": "1234567890123456789",
+        "is_installed": 1,
+        "is_renting": 1,
+        "is_returning": 1,
+        "last_reported": 1799999900,
+        "num_bikes_available": 0,
+        "num_docks_available": 12
+      },
+      {
+        "station_id": "SF-STALE-VIRTUAL",
+        "is_installed": 1,
+        "is_renting": 1,
+        "is_returning": 1,
+        "last_reported": 1799999400,
+        "num_bikes_available": 0,
+        "num_docks_available": 12
+      },
+      {
+        "station_id": "SF-UNAVAILABLE",
+        "is_installed": 1,
+        "is_renting": 0,
+        "is_returning": 0,
+        "last_reported": 1799999900,
+        "num_bikes_available": 0,
+        "num_docks_available": 0
+      },
+      {
+        "station_id": "SF-MISSING-DOCKS",
+        "is_installed": 1,
+        "is_renting": 1,
+        "is_returning": 1,
+        "last_reported": 1799999900,
+        "num_bikes_available": 3
+      },
+      {
+        "station_id": "SF-INVALID-FLAG",
+        "is_installed": 1,
+        "is_renting": 1,
+        "is_returning": 2,
+        "last_reported": 1799999900,
+        "num_bikes_available": 7,
+        "num_docks_available": 7
+      },
+      {
+        "station_id": "SF-NO-COORDS",
+        "is_installed": 1,
+        "is_renting": 1,
+        "is_returning": 1,
+        "last_reported": 1799999900,
+        "num_bikes_available": 4,
+        "num_docks_available": 12
+      },
+      {
+        "station_id": "SF-CAP-MISMATCH",
+        "is_installed": 1,
+        "is_renting": 1,
+        "is_returning": 1,
+        "last_reported": 1799999900,
+        "num_bikes_available": 17,
+        "num_docks_available": 3
+      },
+      {
+        "station_id": "SF-STALE-UNAVAILABLE",
+        "is_installed": 1,
+        "is_renting": 0,
+        "is_returning": 0,
+        "last_reported": 1799999300,
+        "num_bikes_available": 0,
+        "num_docks_available": 18
+      },
+      {
+        "station_id": "SF-NO-REPORT-TIME",
+        "is_installed": 1,
+        "is_renting": 1,
+        "is_returning": 1,
+        "num_bikes_available": 6,
+        "num_docks_available": 5
+      },
+      {
+        "station_id": "SF-NO-CAPACITY",
+        "is_installed": 1,
+        "is_renting": 1,
+        "is_returning": 1,
+        "last_reported": 1799999900,
+        "num_bikes_available": 2,
+        "num_docks_available": 6
+      },
+      {
+        "station_id": "SF-STATUS-ONLY",
+        "is_installed": 1,
+        "is_renting": 1,
+        "is_returning": 1,
+        "last_reported": 1799999900,
+        "num_bikes_available": 5,
+        "num_docks_available": 7
+      }
+    ]
+  },
+  "last_updated": 1799999920,
+  "ttl": 60,
+  "version": "2.3"
+}
